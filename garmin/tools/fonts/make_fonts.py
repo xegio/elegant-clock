@@ -62,8 +62,9 @@ def make_font(name, size, chars, out_dir):
             f"char id={ord(ch)} x={gx} y={pad} width={w} height={h} xoffset={l} "
             f"yoffset={t - cap_top} xadvance={adv} page=0 chnl=15"
         )
-    # Coverage in both color and alpha, so the page reads the same either way.
-    page = Image.merge("RGBA", (cov, cov, cov, cov))
+    # White glyphs on an opaque black page: Connect IQ anti-aliases custom fonts from a
+    # black background, and renders a transparent one with jagged edges.
+    page = Image.merge("RGB", (cov, cov, cov))
     png = f"{name.lower()}.png"
     page.save(os.path.join(out_dir, png))
     with open(os.path.join(out_dir, f"{name.lower()}.fnt"), "w") as f:

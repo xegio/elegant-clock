@@ -25,17 +25,19 @@ The hands sweep the whole dial, so any spot is crossed by a hand some time each 
 - **When a hand crosses a field,** the field fades to dark gray under the hand, or hides, whichever you choose.
 - **From hh:59 to hh:00:59,** every field fades, and the fields near the meeting point hide, so the convergence has the dial to itself.
 - **The thin quarter arms** stop short of a field instead of cutting through its text.
+- **Glass tiles:** each field sits on a dark rounded tile with a thin rim and a light catch along its top edge, in the spirit of iOS 26. Where two neighboring spots are both in use, the tiles would overlap, so those fields draw plain.
 
 ### Settings
 
-Change them in the Garmin Connect app on your phone (watch face settings), or on the watch where it offers settings for a face:
+Change them in the Garmin Connect app on your phone (watch face settings), or in the face's settings menu on the watch:
 
 - **The eight spots:** pick a field for each.
 - **When a hand crosses a field:** fade it, or hide it.
 - **Field color:** soft gray, white, or the hour's red.
+- **Field style:** glass tiles, or plain.
 - **Second hand:** off, or on after a wrist turn.
 
-On a touchscreen Fenix 7, tapping a field opens the watch's own page for that data (heart rate, Body Battery, weather and so on), where the watch has one.
+On a touchscreen Fenix 7, touching and holding a field opens the watch's own page for that data (heart rate, Body Battery, weather and so on), where the watch has one. Garmin only passes a touch and hold to a watch face, not a plain tap.
 
 ## Battery
 
@@ -54,7 +56,7 @@ That means the glow around the hour steps once a minute while idle rather than f
 | Fenix 7, 7 Pro | `fenix7`, `fenix7pro`, `fenix7pronowifi` | 260×260 |
 | Fenix 7X, 7X Pro | `fenix7x`, `fenix7xpro`, `fenix7xpronowifi` | 280×280 |
 
-These are 64-color MIP screens (the same four levels per color as Pebble), so the face rounds its colors to those levels itself.
+Sizes and colors are from Garmin's Connect IQ compatible-devices list. These are 64-color MIP screens (the same four levels per color as Pebble), so the face rounds its colors to those levels itself.
 
 To add another round MIP watch with Connect IQ 4.2 or newer, add its id to `manifest.xml`. If its screen isn't 240, 260 or 280 px, add a font size line for it in `tools/fonts/make_fonts.py` and run that script. AMOLED watches (Epix, Venu, Fenix 8 AMOLED) need an always-on mode that lights few pixels to avoid burn-in, which this face doesn't have yet.
 
@@ -91,7 +93,7 @@ The GitHub Actions workflow `../.github/workflows/garmin.yml` runs this on every
 - `source/ElegantClockView.mc`: draws the face.
 - `source/Fields.mc`: what each field reads, how it shows and its icon.
 - `source/Settings.mc`, `source/SettingsMenu.mc`: settings, and the on-watch menu.
-- `source/ElegantClockDelegate.mc`: tap a field to open its page.
+- `source/ElegantClockDelegate.mc`: touch and hold a field to open its page.
 - `source/Tests.mc`: unit tests from the shared vectors (made by `tools/make_tests.py`).
 - `resources/`: strings and settings (made by `tools/make_settings.py`), fonts (made by `tools/fonts/make_fonts.py`), icon.
 - Numerals and values use Inter SemiBold (SIL Open Font License, `tools/fonts/OFL.txt`).
@@ -99,7 +101,8 @@ The GitHub Actions workflow `../.github/workflows/garmin.yml` runs this on every
 ## What's not done
 
 - **Not compiled yet.** Garmin's SDK couldn't be downloaded where this was written, so the Monkey C hasn't been through the compiler or the simulator. Expect a round of small fixes on the first build.
-- **Field values not checked on a watch.** The units for recovery time and the complication fallbacks for Body Battery, stress and Pulse Ox need a look on a real Fenix 7.
-- **On-watch settings:** the menu is written, but whether the Fenix 7 offers it for a watch face needs checking. Phone settings work either way.
+- **Field values not checked on a watch.** Recovery time reads in hours. The complication fallbacks for Body Battery, stress and Pulse Ox need a look on a real Fenix 7.
+- **Device id to check:** `fenix7xpronowifi` follows Garmin's naming and shows in the SDK Manager list, but the exact id hasn't been confirmed. If the compiler rejects it, drop that line from `manifest.xml`.
+- **Permissions:** the face asks for Positioning so it can find sunrise and sunset when the weather service has no location, and SensorHistory for the fallbacks. Garmin Connect shows these when the face is installed.
 - **No partial-update second hand** while idle (see Battery).
 - **No AMOLED always-on mode** yet.

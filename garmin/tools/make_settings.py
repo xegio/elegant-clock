@@ -39,6 +39,8 @@ OPTIONS = [  # (property, title id, title, default, [(value, string id, label)])
      [(0, "DodgeFade", "Fade it"), (1, "DodgeHide", "Hide it")]),
     ("FieldColor", "ColorTitle", "Field color", 0,
      [(0, "ColorGray", "Soft gray"), (1, "ColorWhite", "White"), (2, "ColorRed", "Hour red")]),
+    ("FieldStyle", "StyleTitle", "Field style", 0,
+     [(0, "StyleGlass", "Glass tiles"), (1, "StylePlain", "Plain")]),
     ("SecondHand", "SecondsTitle", "Second hand", 1,
      [(0, "SecondsOff", "Off"), (1, "SecondsWake", "After a wrist turn")]),
 ]

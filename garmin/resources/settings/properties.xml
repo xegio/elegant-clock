@@ -9,5 +9,6 @@
     <property id="Slot7" type="number">0</property>
     <property id="FieldDodge" type="number">0</property>
     <property id="FieldColor" type="number">0</property>
+    <property id="FieldStyle" type="number">0</property>
     <property id="SecondHand" type="number">1</property>
 </properties>

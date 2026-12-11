@@ -105,7 +105,7 @@ class BMFont:
             if parts[0] == "common":
                 self.line_h = int(kv["lineHeight"])
             elif parts[0] == "page":
-                self.page = Image.open(os.path.join(folder, kv["file"].strip('"'))).split()[3]
+                self.page = Image.open(os.path.join(folder, kv["file"].strip('"'))).convert("L")
             elif parts[0] == "char":
                 self.chars[chr(int(kv["id"]))] = {k: int(v) for k, v in kv.items()}
 
@@ -236,7 +236,9 @@ class Face:
         cap = 7 if big else 6
         self.disc(self.cx, self.cy, cap, red_shade)
         self.disc(self.cx, self.cy, cap - 2, red)
-        self.disc(self.cx, self.cy, 1, (255, 255, 255))
+        # Glass bead: a soft pink catch-light up and to the left, a white glint inside it.
+        self.disc(self.cx - 1.5, self.cy - 1.5, 2, rgb(255, 170, 170))
+        self.disc(self.cx - 2, self.cy - 2, 1, (255, 255, 255))
         return self.finish()
 
     def fields(self, st, converging, R):
@@ -247,6 +249,9 @@ class Face:
         faded = rgb(85, 85, 85)
         icon_s = R * 0.07
         value_h = self.fonts["value"].line_h
+        slots = self.set["slots"]
+        crowded = any(slots[i] and slots[(i + 1) % 8] for i in range(8))
+        glass = self.set["FieldStyle"] == 0 and not crowded   # tiles only when each field has room
         for i in range(8):
             kind = self.set["slots"][i]
             if kind == 0:
@@ -264,12 +269,29 @@ class Face:
             text, extra = SAMPLE[kind]
             icon_y = y - (value_h // 2) - 2 - int(icon_s)
             value_y = y + int(icon_s / 2)
+            if glass:
+                top_w = self.fonts["tiny"].width(extra) if kind == 9 else int(2 * icon_s)
+                self.tile(x, icon_y - int(icon_s), value_y + value_h // 2,
+                          max(self.fonts["value"].width(text), top_w), R, fade)
             if kind == 9:
                 self.fonts["tiny"].draw(self.img, x, icon_y, extra, faded if fade else icon_col)
             else:
                 self.icon(kind, x, icon_y, icon_s, faded if fade else icon_col, extra)
             self.fonts["value"].draw(self.img, x, value_y, text, faded if fade else value_col)
         return shown
+
+    def tile(self, x, top, bottom, content_w, R, fade):
+        """Glass tile behind a field: black body that hides what's behind, a fine rim,
+        and a short bright edge along the top left, like light catching glass."""
+        pad_x, pad_y = int(R * 0.06), int(R * 0.035)
+        w = content_w + 2 * pad_x
+        h = bottom - top + 2 * pad_y
+        left, t = x - w // 2, top - pad_y
+        r = min(int(R * 0.09), h // 2)
+        self.d.rounded_rectangle([left * SS, t * SS, (left + w) * SS, (t + h) * SS], radius=r * SS,
+                                 fill=(0, 0, 0), outline=rgb(85, 85, 85), width=SS)
+        if not fade:
+            self.line((left + r, t), (left + w * 0.55, t), 1, rgb(170, 170, 170))
 
     def icon(self, kind, x, y, s, col, extra):
         P = lambda pts: self.poly([(x + px * s, y + py * s) for px, py in pts], col)
@@ -351,7 +373,7 @@ class Face:
         return out
 
 
-DEFAULT = {"slots": [9, 0, 2, 0, 3, 0, 1, 0], "FieldDodge": 0, "FieldColor": 0, "SecondHand": 1}
+DEFAULT = {"slots": [9, 0, 2, 0, 3, 0, 1, 0], "FieldDodge": 0, "FieldColor": 0, "FieldStyle": 0, "SecondHand": 1}
 
 SHOTS = [
     # (file, size, time, awake, settings changes, label)
@@ -363,7 +385,7 @@ SHOTS = [
     ("fenix7s_2137_red", 240, (21, 37, 0), False,
      {"slots": [11, 0, 2, 0, 4, 0, 1, 0], "FieldColor": 2}, "Fenix 7S, 21:37, hour red"),
     ("fenix7x_0642_hide", 280, (6, 42, 10), False,
-     {"slots": [9, 0, 2, 0, 3, 0, 1, 0], "FieldDodge": 1}, "Fenix 7X, 6:42, hide mode"),
+     {"slots": [9, 0, 2, 0, 3, 0, 1, 0], "FieldDodge": 1, "FieldStyle": 1}, "Fenix 7X, 6:42, hide, plain"),
 ]
 
 

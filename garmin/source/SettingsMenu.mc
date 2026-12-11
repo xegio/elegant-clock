@@ -1,5 +1,5 @@
-// On-watch settings: pick a field for each spot, how fields step aside, the field color
-// and the second hand. Garmin Connect on the phone shows the same settings.
+// On-watch settings: pick a field for each spot, how fields step aside, the field color,
+// the field style and the second hand. Garmin Connect on the phone shows the same settings.
 import Toybox.Lang;
 import Toybox.WatchUi;
 
@@ -26,6 +26,9 @@ module SettingsMenu {
         if (id == :color) {
             return [Rez.Strings.ColorGray, Rez.Strings.ColorWhite, Rez.Strings.ColorRed];
         }
+        if (id == :style) {
+            return [Rez.Strings.StyleGlass, Rez.Strings.StylePlain];
+        }
         return [Rez.Strings.SecondsOff, Rez.Strings.SecondsWake];
     }
 
@@ -36,6 +39,9 @@ module SettingsMenu {
         if (id == :color) {
             return "FieldColor";
         }
+        if (id == :style) {
+            return "FieldStyle";
+        }
         return "SecondHand";
     }
 
@@ -45,6 +51,9 @@ module SettingsMenu {
         }
         if (id == :color) {
             return Settings.fieldColor;
+        }
+        if (id == :style) {
+            return Settings.fieldStyle;
         }
         return Settings.secondHand;
     }
@@ -62,6 +71,7 @@ module SettingsMenu {
         }
         menu.addItem(new WatchUi.MenuItem(Rez.Strings.DodgeTitle, text(optionNames(:dodge)[Settings.dodge]), :dodge, null));
         menu.addItem(new WatchUi.MenuItem(Rez.Strings.ColorTitle, text(optionNames(:color)[Settings.fieldColor]), :color, null));
+        menu.addItem(new WatchUi.MenuItem(Rez.Strings.StyleTitle, text(optionNames(:style)[Settings.fieldStyle]), :style, null));
         menu.addItem(new WatchUi.MenuItem(Rez.Strings.SecondsTitle, text(optionNames(:seconds)[Settings.secondHand]), :seconds, null));
         return [menu, new SettingsMenuDelegate()];
     }

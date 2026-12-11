@@ -9,6 +9,7 @@ module Settings {
     var slots as Array<Number> = [9, 0, 2, 0, 3, 0, 1, 0];
     var dodge as Number = 0;        // 0 fade a field a hand crosses, 1 hide it
     var fieldColor as Number = 0;   // 0 soft gray, 1 white, 2 the hour's red
+    var fieldStyle as Number = 0;   // 0 glass tiles (when fields have room), 1 plain
     var secondHand as Number = 1;   // 0 off, 1 while the watch is awake after a wrist turn
 
     function load() as Void {
@@ -17,6 +18,7 @@ module Settings {
         }
         dodge = read("FieldDodge", dodge);
         fieldColor = read("FieldColor", fieldColor);
+        fieldStyle = read("FieldStyle", fieldStyle);
         secondHand = read("SecondHand", secondHand);
     }
 

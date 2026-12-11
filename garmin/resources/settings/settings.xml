@@ -196,6 +196,12 @@
             <listEntry value="2">@Strings.ColorRed</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.FieldStyle" title="@Strings.StyleTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.StyleGlass</listEntry>
+            <listEntry value="1">@Strings.StylePlain</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.SecondHand" title="@Strings.SecondsTitle">
         <settingConfig type="list">
             <listEntry value="0">@Strings.SecondsOff</listEntry>

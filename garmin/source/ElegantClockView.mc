@@ -191,14 +191,17 @@ class ElegantClockView extends WatchUi.WatchFace {
             dc.fillCircle(cw[0], cw[1], big ? 3 : 2);
         }
 
-        // Center jewel: dark red ring, red disc, white pinpoint.
+        // Center jewel, a glass bead: dark red ring, red disc, and a pink catch-light up
+        // and to the left with a white glint inside it.
         var cap = big ? 7 : 6;
         dc.setColor(redShade, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(_cx, _cy, cap);
         dc.setColor(red, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(_cx, _cy, cap - 2);
+        dc.setColor(rgb(255, 170, 170), Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(_cx - 1.5, _cy - 1.5, 2);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(_cx, _cy, 1);
+        dc.fillCircle(_cx - 2, _cy - 2, 1);
     }
 
     // Draws the chosen fields. Returns which spots are showing, so the quarter arms can
@@ -211,6 +214,13 @@ class ElegantClockView extends WatchUi.WatchFace {
         var faded = rgb(85, 85, 85);
         var iconS = R * 0.07;
         var valueH = dc.getFontHeight(_valueFont);
+        // Glass tiles only when every field has room: no two neighboring spots in use.
+        var glass = Settings.fieldStyle == 0;
+        for (var ci = 0; ci < Settings.SLOT_COUNT; ci++) {
+            if (Settings.slots[ci] != Fields.NONE && Settings.slots[(ci + 1) % Settings.SLOT_COUNT] != Fields.NONE) {
+                glass = false;
+            }
+        }
 
         for (var i = 0; i < Settings.SLOT_COUNT; i++) {
             shown[i] = false;
@@ -234,6 +244,12 @@ class ElegantClockView extends WatchUi.WatchFace {
             var data = Fields.read(kind);
             var iconY = y - (valueH / 2) - 2 - iconS.toNumber();
             var valueY = y + (iconS / 2).toNumber();
+            if (glass) {
+                var topW = (kind == Fields.DATE && data[1] != null)
+                    ? dc.getTextWidthInPixels(data[1] as String, _tinyFont) : (2 * iconS).toNumber();
+                var valueW = dc.getTextWidthInPixels(data[0] as String, _valueFont);
+                tile(dc, x, iconY - iconS.toNumber(), valueY + valueH / 2, valueW > topW ? valueW : topW, R, fade);
+            }
             if (kind == Fields.DATE) {
                 dc.setColor(fade ? faded : iconCol, Graphics.COLOR_TRANSPARENT);
                 dc.drawText(x, iconY, _tinyFont, data[1] != null ? data[1] : "",
@@ -248,7 +264,32 @@ class ElegantClockView extends WatchUi.WatchFace {
         return shown;
     }
 
-    // The field spot under a tap, as its field kind, or null.
+    // A glass tile behind a field: a black body that hides what's behind, a fine rim, and
+    // a short bright edge along the top left, like light catching glass.
+    private function tile(dc as Graphics.Dc, x as Number, top as Number, bottom as Number,
+                          contentW as Number, R as Float, fade as Boolean) as Void {
+        var padX = (R * 0.06).toNumber();
+        var padY = (R * 0.035).toNumber();
+        var w = contentW + 2 * padX;
+        var h = bottom - top + 2 * padY;
+        var left = x - w / 2;
+        var t = top - padY;
+        var r = (R * 0.09).toNumber();
+        if (r > h / 2) {
+            r = h / 2;
+        }
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(left, t, w, h, r);
+        dc.setColor(rgb(85, 85, 85), Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawRoundedRectangle(left, t, w, h, r);
+        if (!fade) {
+            dc.setColor(rgb(170, 170, 170), Graphics.COLOR_TRANSPARENT);
+            dc.drawLine(left + r, t, left + (w * 0.55).toNumber(), t);
+        }
+    }
+
+    // The field spot under a touch, as its field kind, or null.
     function fieldAt(x as Number, y as Number) as Number? {
         var R = _r.toFloat();
         for (var i = 0; i < Settings.SLOT_COUNT; i++) {

@@ -35,6 +35,9 @@
     <string id="ColorGray">Soft gray</string>
     <string id="ColorWhite">White</string>
     <string id="ColorRed">Hour red</string>
+    <string id="StyleTitle">Field style</string>
+    <string id="StyleGlass">Glass tiles</string>
+    <string id="StylePlain">Plain</string>
     <string id="SecondsTitle">Second hand</string>
     <string id="SecondsOff">Off</string>
     <string id="SecondsWake">After a wrist turn</string>
