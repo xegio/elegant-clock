@@ -1,0 +1,13 @@
+<properties>
+    <property id="Slot0" type="number">9</property>
+    <property id="Slot1" type="number">0</property>
+    <property id="Slot2" type="number">2</property>
+    <property id="Slot3" type="number">0</property>
+    <property id="Slot4" type="number">3</property>
+    <property id="Slot5" type="number">0</property>
+    <property id="Slot6" type="number">1</property>
+    <property id="Slot7" type="number">0</property>
+    <property id="FieldDodge" type="number">0</property>
+    <property id="FieldColor" type="number">0</property>
+    <property id="SecondHand" type="number">1</property>
+</properties>

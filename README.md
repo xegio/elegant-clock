@@ -6,14 +6,16 @@ The 24-Hour Convergence Clock: an analog clock whose hour, minute and second han
 
 ![Pebble preview](pebble/screenshots/preview-sheet.png)
 
+![Garmin preview](garmin/screenshots/preview-sheet.png)
+
 ## Layout
 
 | Folder | What it is | State |
 |---|---|---|
 | `spec/` | The specification every version follows | Done |
 | `core/` | The shared clock math (`clock.js`) and `test-vectors.json` | Done |
-| `pebble/` | Pebble watch face, C, all seven Pebble models | Written and checked against the vectors; first real SDK build runs in GitHub Actions |
-| `garmin/` | Garmin Connect IQ watch face (Fenix 7 family first) | Planned |
+| `pebble/` | Pebble watch face, C, all seven Pebble models | Builds with Pebble SDK 4.44 in GitHub Actions, with emulator screenshots; math checked against the vectors |
+| `garmin/` | Garmin Connect IQ watch face, Fenix 7 family, with eight spots for data fields | Written and math checked against the vectors; not yet compiled with Garmin's SDK |
 
 Room is left for iOS, macOS, PC and Apple Watch versions, each in its own folder.
 

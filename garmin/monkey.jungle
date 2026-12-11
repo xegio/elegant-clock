@@ -1,0 +1,4 @@
+project.manifest = manifest.xml
+
+# Resources are picked by screen: resources/ is the 260x260 set (Fenix 7), and
+# resources-round-240x240 (7S) and resources-round-280x280 (7X) override the fonts.

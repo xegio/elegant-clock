@@ -1,0 +1,29 @@
+name: Garmin
+
+# Checks the Garmin face's clock math against the shared test vectors and renders the
+# desktop preview. Building with Garmin's Connect IQ SDK isn't automated yet: the SDK
+# download and the developer key both belong to the developer (see garmin/README.md).
+
+on:
+  push:
+    paths: ["garmin/**", "core/**", ".github/workflows/garmin.yml"]
+  pull_request:
+    paths: ["garmin/**", "core/**", ".github/workflows/garmin.yml"]
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: garmin
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Check the clock math and render the preview
+        run: python3 tools/preview/preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elegant-clock-garmin-preview
+          path: garmin/screenshots/

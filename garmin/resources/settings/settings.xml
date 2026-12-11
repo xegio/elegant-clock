@@ -1,0 +1,205 @@
+<settings>
+    <setting propertyKey="@Properties.Slot0" title="@Strings.Slot0Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot1" title="@Strings.Slot1Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot2" title="@Strings.Slot2Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot3" title="@Strings.Slot3Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot4" title="@Strings.Slot4Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot5" title="@Strings.Slot5Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot6" title="@Strings.Slot6Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot7" title="@Strings.Slot7Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="3">@Strings.FieldBattery</listEntry>
+            <listEntry value="4">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FieldStress</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldIntensity</listEntry>
+            <listEntry value="9">@Strings.FieldDate</listEntry>
+            <listEntry value="10">@Strings.FieldTemperature</listEntry>
+            <listEntry value="11">@Strings.FieldSun</listEntry>
+            <listEntry value="12">@Strings.FieldAltitude</listEntry>
+            <listEntry value="13">@Strings.FieldNotifications</listEntry>
+            <listEntry value="14">@Strings.FieldRecovery</listEntry>
+            <listEntry value="15">@Strings.FieldPulseOx</listEntry>
+            <listEntry value="16">@Strings.FieldRespiration</listEntry>
+            <listEntry value="17">@Strings.FieldSolar</listEntry>
+            <listEntry value="18">@Strings.FieldDistance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.FieldDodge" title="@Strings.DodgeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DodgeFade</listEntry>
+            <listEntry value="1">@Strings.DodgeHide</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.FieldColor" title="@Strings.ColorTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColorGray</listEntry>
+            <listEntry value="1">@Strings.ColorWhite</listEntry>
+            <listEntry value="2">@Strings.ColorRed</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SecondHand" title="@Strings.SecondsTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.SecondsOff</listEntry>
+            <listEntry value="1">@Strings.SecondsWake</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

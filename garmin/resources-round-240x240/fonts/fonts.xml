@@ -1,0 +1,8 @@
+<fonts>
+    <font id="NumS" filename="nums.fnt" antialias="true"/>
+    <font id="NumM" filename="numm.fnt" antialias="true"/>
+    <font id="NumL" filename="numl.fnt" antialias="true"/>
+    <font id="NumXL" filename="numxl.fnt" antialias="true"/>
+    <font id="Value" filename="value.fnt" antialias="true"/>
+    <font id="Tiny" filename="tiny.fnt" antialias="true"/>
+</fonts>
