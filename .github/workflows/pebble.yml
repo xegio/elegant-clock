@@ -1,0 +1,45 @@
+name: Pebble
+
+on:
+  push:
+    paths: ['pebble/**', 'core/**', '.github/workflows/pebble.yml']
+  pull_request:
+    paths: ['pebble/**', 'core/**', '.github/workflows/pebble.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: pebble
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install emulator libraries
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 zlib1g libsndio7.0 python3-pil
+
+      - name: Install the Pebble tool and SDK
+        run: |
+          pipx install uv
+          uv tool install pebble-tool --python 3.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/pebble" sdk install latest
+
+      - name: Check the clock math against core/test-vectors.json
+        run: bash tools/preview/run.sh
+
+      - name: Build the watch face
+        run: pebble build
+
+      - name: Emulator screenshots
+        run: bash tools/emulator/screenshots.sh --vnc
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elegant-clock-pebble
+          path: |
+            pebble/build/*.pbw
+            pebble/screenshots/
