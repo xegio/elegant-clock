@@ -2,6 +2,7 @@
 // The numbers match tools/make_settings.py (the phone settings list).
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
+import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -35,8 +36,9 @@ module Fields {
 
     const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-    // The watch's own data source for a field, used to read it when the direct API has
-    // nothing and to open the matching widget when you tap the field.
+    // The watch's own data source for a field (Toybox.Complications, API 4.2). Used to
+    // read a field when the direct API has nothing, and to open the matching page when
+    // you touch and hold the field.
     function complicationType(kind as Number) as Number? {
         if (!(Toybox has :Complications)) {
             return null;
@@ -69,7 +71,7 @@ module Fields {
         try {
             return Complications.getComplication(new Complications.Id(t)).value;
         } catch (e) {
-            return null;
+            return null;     // ComplicationNotFoundException: this watch doesn't have it
         }
     }
 
@@ -116,10 +118,10 @@ module Fields {
         return units == System.UNIT_STATUTE;
     }
 
-    // Returns [text, extra]: extra is the battery level 0-100 for the battery icons,
-    // the weekday for the date, null otherwise. Text is "--" when there is no reading.
+    // Returns [text, extra]: extra is the battery level 0-100 for the battery icon, the
+    // weekday for the date, null otherwise. Text is "--" when there is no reading.
     function read(kind as Number) as Array {
-        // Locals are declared once here; Monkey C rejects a name declared twice in a function.
+        // Locals are declared once here so no name is declared twice in the function.
         var text = null;
         var extra = null;
         var v = null;
@@ -140,6 +142,156 @@ module Fields {
                 }
                 text = whole(v != null ? v : complicationValue(kind));
             } else if (kind == STEPS) {
+                text = compact(info.steps);
+            } else if (kind == BATTERY) {
+                extra = Math.round(System.getSystemStats().battery).toNumber();
+                text = extra.format("%d") + "%";
+            } else if (kind == BODY_BATTERY) {
+                v = complicationValue(kind);
+                if (v == null && (SensorHistory has :getBodyBatteryHistory)) {
+                    smp = SensorHistory.getBodyBatteryHistory({:period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST}).next();
+                    v = smp != null ? smp.data : null;
+                }
+                text = whole(v);
+            } else if (kind == STRESS) {
+                v = (info has :stressScore) ? info.stressScore : null;          // API 5.0, 0-100
+                if (v == null) {
+                    v = complicationValue(kind);
+                }
+                if (v == null && (SensorHistory has :getStressHistory)) {
+                    smp = SensorHistory.getStressHistory({:period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST}).next();
+                    v = smp != null ? smp.data : null;
+                }
+                text = whole(v);
+            } else if (kind == CALORIES) {
+                text = compact(info.calories);
+            } else if (kind == FLOORS) {
+                text = whole(info.floorsClimbed);
+            } else if (kind == INTENSITY) {
+                text = info.activeMinutesWeek != null ? whole(info.activeMinutesWeek.total) : null;
+            } else if (kind == DATE) {
+                var g = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+                text = (g.day as Number).format("%d");
+                extra = WEEKDAYS[(g.day_of_week as Number) - 1];
+            } else if (kind == TEMPERATURE) {
+                act = Weather.getCurrentConditions();
+                if (act != null && act.temperature != null) {
+                    v = act.temperature.toFloat();                              // Celsius
+                    if (statute(ds.temperatureUnits)) {
+                        v = v * 9.0 / 5.0 + 32.0;
+                    }
+                    text = whole(v) + "°";
+                }
+            } else if (kind == SUN) {
+                text = nextSunEvent();
+            } else if (kind == ALTITUDE) {
+                act = Activity.getActivityInfo();
+                if (act != null && act.altitude != null) {
+                    v = act.altitude.toFloat();                                 // meters
+                    if (statute(ds.elevationUnits)) {
+                        v = v * 3.28084;
+                    }
+                    text = compact(Math.round(v).toNumber());
+                } else {
+                    text = whole(complicationValue(kind));
+                }
+            } else if (kind == NOTIFICATIONS) {
+                text = whole(ds.notificationCount);
+            } else if (kind == RECOVERY) {
+                v = (info has :timeToRecovery) ? info.timeToRecovery : null;    // hours
+                text = v != null ? whole(v) + "h" : whole(complicationValue(kind));
+            } else if (kind == PULSE_OX) {
+                v = complicationValue(kind);
+                if (v == null && (SensorHistory has :getOxygenSaturationHistory)) {
+                    smp = SensorHistory.getOxygenSaturationHistory({:period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST}).next();
+                    v = smp != null ? smp.data : null;
+                }
+                text = v != null ? whole(v) + "%" : null;
+            } else if (kind == RESPIRATION) {
+                v = (info has :respirationRate) ? info.respirationRate : null;  // breaths/min
+                text = whole(v != null ? v : complicationValue(kind));
+            } else if (kind == SOLAR) {
+                act = System.getSystemStats();
+                if ((act has :solarIntensity) && act.solarIntensity != null) {
+                    text = whole(act.solarIntensity) + "%";
+                }
+            } else if (kind == DISTANCE) {
+                if (info.distance != null) {
+                    v = info.distance / 100000.0;                               // cm to km
+                    if (statute(ds.distanceUnits)) {
+                        v = v / 1.609344;
+                    }
+                    text = v.format("%.1f");
+                }
+            }
+        } catch (e) {
+            text = null;
+        }
+        return [text == null ? "--" : text, extra];
+    }
+
+    // The next sunrise or sunset, as a clock time.
+    function nextSunEvent() as String? {
+        if (!(Weather has :getSunrise)) {
+            return null;
+        }
+        // Where: the weather's observation spot, else the watch's last known position.
+        // Both need the Positioning permission (manifest.xml).
+        var where = null;
+        var c = Weather.getCurrentConditions();
+        if (c != null) {
+            where = c.observationLocationPosition;
+        }
+        if (where == null) {
+            var a = Activity.getActivityInfo();
+            where = a != null ? a.currentLocation : null;
+        }
+        if (where == null) {
+            return null;
+        }
+        var now = Time.now();
+        var rise = Weather.getSunrise(where, now);
+        var set = Weather.getSunset(where, now);
+        if (rise != null && now.value() < rise.value()) {
+            return clock(rise);
+        }
+        if (set != null && now.value() < set.value()) {
+            return clock(set);
+        }
+        var tomorrow = Weather.getSunrise(where, now.add(new Time.Duration(86400)));
+        return tomorrow != null ? clock(tomorrow) : null;
+    }
+
+    // ------------------------------------------------------------------------------
+    // Icons, drawn as small shapes in a box from -1 to 1 around (x, y), s px per unit.
+
+    function shape(dc as Graphics.Dc, x as Number, y as Number, s as Float, pts as Array) as Void {
+        var out = new [pts.size()];
+        for (var i = 0; i < pts.size(); i++) {
+            var p = pts[i] as Array;
+            out[i] = [x + (p[0] as Float) * s, y + (p[1] as Float) * s];
+        }
+        dc.fillPolygon(out);
+    }
+
+    function stroke(dc as Graphics.Dc, x as Number, y as Number, s as Float, pts as Array) as Void {
+        for (var i = 0; i + 1 < pts.size(); i++) {
+            var a = pts[i] as Array;
+            var b = pts[i + 1] as Array;
+            dc.drawLine(x + (a[0] as Float) * s, y + (a[1] as Float) * s,
+                        x + (b[0] as Float) * s, y + (b[1] as Float) * s);
+        }
+    }
+
+    function drawIcon(dc as Graphics.Dc, kind as Number, x as Number, y as Number, s as Float,
+                      color as Number, extra) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(s >= 7.0 ? 2 : 1);
+        if (kind == HEART_RATE) {
+            dc.fillCircle(x - 0.45 * s, y - 0.3 * s, 0.52 * s);
+            dc.fillCircle(x + 0.45 * s, y - 0.3 * s, 0.52 * s);
+            shape(dc, x, y, s, [[-0.96, -0.12], [0.96, -0.12], [0.0, 0.95]]);
+        } else if (kind == STEPS) {
             dc.fillEllipse(x - 0.45 * s, y - 0.38 * s, 0.3 * s, 0.45 * s);
             dc.fillEllipse(x - 0.45 * s, y + 0.38 * s, 0.24 * s, 0.22 * s);
             dc.fillEllipse(x + 0.45 * s, y - 0.12 * s, 0.3 * s, 0.45 * s);

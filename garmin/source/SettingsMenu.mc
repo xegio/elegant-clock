@@ -79,7 +79,7 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         var names = (id instanceof Number) ? SettingsMenu.fieldNames() : SettingsMenu.optionNames(id as Symbol);
         var current = (id instanceof Number) ? Settings.slots[id] : SettingsMenu.optionValue(id as Symbol);
         for (var i = 0; i < names.size(); i++) {
-            pick.addItem(new WatchUi.MenuItem(names[i], i == current ? "✓" : null, i, null));
+            pick.addItem(new WatchUi.MenuItem(names[i], null, i, null));
         }
         pick.setFocus(current);
         WatchUi.pushView(pick, new SettingsPickDelegate(item), WatchUi.SLIDE_LEFT);

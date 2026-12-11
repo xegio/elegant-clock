@@ -1,5 +1,7 @@
-// Touch on the face: tap a field to open the watch's own page for that data
-// (heart rate, Body Battery, weather and so on), where the watch has one.
+// Touch on the face: touch and hold a field to open the watch's own page for that data
+// (heart rate, Body Battery, weather and so on), where the watch has one. Watch faces
+// only get touch-and-hold, not plain taps (WatchFaceDelegate.onPress, API 4.2).
+import Toybox.Complications;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
