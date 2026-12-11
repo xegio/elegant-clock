@@ -3,17 +3,20 @@
 Usage: python3 render.py commands.jsonl out.png W H --round --color --scale 3
 
 Approximates a Pebble screen: draws at 4x, scales down, then reduces to Pebble's
-64-color palette (or black and white). Gothic is Pebble's own font and is not
-available here, so DejaVu Sans Bold stands in at the same digit height.
+64-color palette (or black and white). The numerals use the same bundled
+Inter font as the watch; Gothic (Pebble's system font) is approximated with DejaVu Sans Bold.
 """
 import argparse
 import json
+import os
 
 from PIL import Image, ImageDraw, ImageFont
 
 SS = 4  # supersampling factor
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FONT_PX = {'GOTHIC_14_BOLD': 14, 'GOTHIC_18_BOLD': 18, 'GOTHIC_24_BOLD': 24, 'GOTHIC_28_BOLD': 28}
+INTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'resources', 'fonts',
+                     'Inter-SemiBold-digits.ttf')
 
 
 def render(cmds, w, h, round_, color, scale):
@@ -51,6 +54,15 @@ def render(cmds, w, h, round_, color, scale):
             (cx, cy), r = c['c'], c['r']
             r = (r + 0.5) * SS
             d.ellipse([S(cx) - r, S(cy) - r, S(cx) + r, S(cy) + r], fill=fill)
+        elif op == 'poly':
+            d.polygon([(S(px), S(py)) for px, py in c['pts']], fill=fill)
+        elif op == 'text' and c['font'].startswith('INTER_'):
+            # Bundled font: digits centered 0.6 of the size below the box top (see face.c).
+            x, y, bw, _ = c['r']
+            px = int(c['font'][6:])
+            font = ImageFont.truetype(INTER, px * SS)
+            d.text(((x + bw / 2) * SS, (y + px * 0.6) * SS + SS / 2), c['s'], fill=text_color, font=font,
+                   anchor='mm')
         elif op == 'text':
             x, y, bw, _ = c['r']
             px = FONT_PX[c['font']]

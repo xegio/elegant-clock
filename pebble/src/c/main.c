@@ -32,6 +32,7 @@ static void prv_read_time(void) {
   time_t now = time(NULL);
 #ifdef ELEGANT_DEMO_START
 #ifdef ELEGANT_DEMO_FREEZE
+  (void)now;
   int32_t sod = ELEGANT_DEMO_START;
 #else
   int32_t sod = (ELEGANT_DEMO_START + (int32_t)(now - s_demo_base)) % 86400;
@@ -83,7 +84,8 @@ static void prv_tap(AccelAxisType axis, int32_t direction) {
   prv_refresh();
 }
 
-static void prv_unobstructed_change(AnimationProgress progress, void *context) {
+// Unused on aplite, where the unobstructed-area service does nothing.
+__attribute__((unused)) static void prv_unobstructed_change(AnimationProgress progress, void *context) {
   layer_mark_dirty(s_face_layer);
 }
 
@@ -100,6 +102,7 @@ static void prv_window_load(Window *window) {
 
 static void prv_window_unload(Window *window) {
   layer_destroy(s_face_layer);
+  face_deinit();
 }
 
 static void prv_init(void) {

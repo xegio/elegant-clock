@@ -29,6 +29,10 @@ typedef void *GTextAttributes;
 #define GColorBlack GColorFromRGB(0, 0, 0)
 #define GColorWhite GColorFromRGB(255, 255, 255)
 #define GColorRed GColorFromRGB(255, 0, 0)
+#define GColorDarkCandyAppleRed GColorFromRGB(170, 0, 0)
+#define GColorBulgarianRose GColorFromRGB(85, 0, 0)
+#define GColorDarkGray GColorFromRGB(85, 85, 85)
+#define GColorLightGray GColorFromRGB(170, 170, 170)
 #define GTextOverflowModeWordWrap 0
 #define GTextAlignmentCenter 1
 #define GCornerNone 0
@@ -43,6 +47,23 @@ typedef void *GTextAttributes;
 #define FONT_KEY_GOTHIC_18_BOLD "GOTHIC_18_BOLD"
 #define FONT_KEY_GOTHIC_24_BOLD "GOTHIC_24_BOLD"
 #define FONT_KEY_GOTHIC_28_BOLD "GOTHIC_28_BOLD"
+
+typedef struct { uint32_t num_points; GPoint *points; } GPathInfo;
+typedef struct GPath { GPathInfo info; } GPath;
+GPath *gpath_create(const GPathInfo *init);
+void gpath_destroy(GPath *path);
+void gpath_draw_filled(GContext *ctx, GPath *path);
+
+// Custom fonts: the resource id is the font size in px, the font is a name for render.py.
+typedef uint32_t ResHandle;
+#define RESOURCE_ID_NUM_14 14
+#define RESOURCE_ID_NUM_17 17
+#define RESOURCE_ID_NUM_18 18
+#define RESOURCE_ID_NUM_22 22
+#define RESOURCE_ID_NUM_30 30
+ResHandle resource_get_handle(uint32_t resource_id);
+GFont fonts_load_custom_font(ResHandle handle);
+void fonts_unload_custom_font(GFont font);
 
 int32_t sin_lookup(int32_t angle);
 int32_t cos_lookup(int32_t angle);

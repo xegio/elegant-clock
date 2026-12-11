@@ -17,6 +17,17 @@ int32_t sin_lookup(int32_t a) { return (int32_t)lround(sin(a * 2.0 * M_PI / TRIG
 int32_t cos_lookup(int32_t a) { return (int32_t)lround(cos(a * 2.0 * M_PI / TRIG_MAX_ANGLE) * TRIG_MAX_RATIO); }
 GPoint grect_center_point(const GRect *r) { return GPoint(r->origin.x + r->size.w / 2, r->origin.y + r->size.h / 2); }
 GFont fonts_get_system_font(const char *key) { return key; }
+ResHandle resource_get_handle(uint32_t id) { return id; }
+static char s_font_names[64][16];
+GFont fonts_load_custom_font(ResHandle h) { snprintf(s_font_names[h], 16, "INTER_%u", (unsigned)h); return s_font_names[h]; }
+void fonts_unload_custom_font(GFont f) {}
+GPath *gpath_create(const GPathInfo *init) { GPath *p = malloc(sizeof(GPath)); p->info = *init; return p; }
+void gpath_destroy(GPath *p) { free(p); }
+void gpath_draw_filled(GContext *ctx, GPath *p) {
+  printf("{\"op\":\"poly\",\"pts\":[");
+  for (uint32_t i = 0; i < p->info.num_points; i++) printf("%s[%d,%d]", i ? "," : "", p->info.points[i].x, p->info.points[i].y);
+  printf("]}\n");
+}
 
 void graphics_context_set_antialiased(GContext *ctx, bool on) { printf("{\"op\":\"aa\",\"on\":%d}\n", on); }
 void graphics_context_set_stroke_color(GContext *ctx, GColor c) { color("stroke", c); }

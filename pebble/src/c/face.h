@@ -22,5 +22,8 @@ typedef struct {
 // All of the clock math, from elegant-clock-spec.md. No drawing.
 void face_state(const struct tm *t, FaceState *out);
 
+// Frees the fonts face_draw loads. Call when the window unloads.
+void face_deinit(void);
+
 // Draws the whole face into bounds.
 void face_draw(GContext *ctx, GRect bounds, const struct tm *t, bool show_seconds);

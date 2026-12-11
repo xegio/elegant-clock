@@ -2,7 +2,9 @@
   "name": "elegant-clock",
   "author": "Beast",
   "version": "1.0.0",
-  "keywords": ["pebble-app"],
+  "keywords": [
+    "pebble-app"
+  ],
   "private": true,
   "dependencies": {},
   "pebble": {
@@ -24,7 +26,38 @@
     },
     "messageKeys": [],
     "resources": {
-      "media": []
+      "media": [
+        {
+          "type": "font",
+          "name": "NUM_14",
+          "file": "fonts/Inter-SemiBold-digits.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "NUM_17",
+          "file": "fonts/Inter-SemiBold-digits.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "NUM_18",
+          "file": "fonts/Inter-SemiBold-digits.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "NUM_22",
+          "file": "fonts/Inter-SemiBold-digits.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "NUM_30",
+          "file": "fonts/Inter-SemiBold-digits.ttf",
+          "characterRegex": "[0-9]"
+        }
+      ]
     }
   }
 }

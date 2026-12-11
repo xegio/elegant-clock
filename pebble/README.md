@@ -8,7 +8,17 @@ A Pebble watch face version of the 24-Hour Convergence Clock. The hour, minute a
 
 ![Preview renders](screenshots/preview-sheet.png)
 
-These pictures come from the desktop preview renderer in `tools/preview`, not the Pebble emulator. The layout, angles and colors are the watch face's own code, but the font is a stand-in for Pebble's Gothic, so numeral shapes and exact positions will differ a little on the watch.
+These pictures come from the desktop preview renderer in `tools/preview`. The layout, angles, colors and font are the watch face's own; anti-aliasing is approximated. Real emulator screenshots from the SDK are saved by every GitHub Actions run (artifact `elegant-clock-pebble`).
+
+## The look
+
+- **Hands:** faceted blades with a lit side and a shaded side, so each hand reads as a ridge. The hour arm is red; the minute hand white with a gray shade; the second hand a hairline with a round counterweight.
+- **Quarter arms:** quieter gray than the minute hand, stopping short of the numerals.
+- **Numerals:** Inter SemiBold (SIL Open Font License, `resources/fonts/OFL.txt`), digits only, in three sizes. The hour's numeral gets a dark red halo.
+- **Dial:** twelve hour bars that ride the rotating dial; the bar at the current hour takes the spotlight color. A fine gray bezel ring.
+- **Center:** a layered jewel, dark red ring, red disc and a white pinpoint.
+
+![Before and after](screenshots/before-after.png)
 
 ## Watches
 
@@ -71,6 +81,7 @@ Last run: worst hand angle error 0.011°, worst numeral color error 2 out of 255
 ## Files
 
 - `src/c/face.c` and `face.h`: the clock math (`face_state`) and drawing (`face_draw`).
+- `resources/fonts/`: the digits-only Inter font and its license.
 - `src/c/main.c`: window, tick timer, the seconds policy, wrist flick, Timeline Quick View.
 - `tools/preview/`: desktop preview renderer and math check.
 - `tools/emulator/screenshots.sh`: real emulator screenshots.
@@ -80,7 +91,7 @@ Last run: worst hand angle error 0.011°, worst numeral color error 2 out of 255
 - **Colors:** Pebble color screens have 64 colors (four levels per channel), so the smooth red-to-gray spotlight becomes three steps: the hour numeral in coral red, its neighbors in dusky rose, the rest in dark gray. Colors are rounded to the nearest level so dim numerals stay visible.
 - **Numeral sizes:** Pebble has fixed font sizes, so the spec's continuous size scale becomes three sizes.
 - **Hour arm:** pure red, to stand out on the watch screen.
-- **Hand widths:** scaled for small screens (second 1 px, minute 3 px, hour arm 5 or 7 px).
+- **Hands and markers:** faceted blades instead of plain lines, bars instead of dots, and the quarter arms stop at 72% of the radius instead of 90%, so they no longer cross the numerals.
 - **Second hand:** only near the hour or after a wrist flick, as above.
 
 ## Not done yet
